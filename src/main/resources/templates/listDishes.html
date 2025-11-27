@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>List of Dishes</title>
+</head>
+<body>
+
+<h1>All Dishes</h1>
+
+<!-- Прикажи евентуална грешка -->
+<div th:if="${hasError}">
+    <p th:text="${error}" style="color:red;"></p>
+</div>
+
+<!-- Копче за додавање ново јадење -->
+<a th:href="@{/dishes/dish-form}">
+    <button type="button">Add New Dish</button>
+</a>
+
+<br><br>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Dish ID</th>
+        <th>Name</th>
+        <th>Cuisine</th>
+        <th>Preparation Time (min)</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- Листање на сите јадења -->
+    <tr th:each="dish : ${dishes}">
+        <td th:text="${dish.id}"></td>
+        <td th:text="${dish.dishId}"></td>
+        <td th:text="${dish.name}"></td>
+        <td th:text="${dish.cuisine}"></td>
+        <td th:text="${dish.preparationTime}"></td>
+        <td>
+            <!-- Edit копче: оди на /dishes/dish-form/{id} -->
+            <a th:href="@{'/dishes/dish-form/' + ${dish.id}}">
+                <button type="button">Edit</button>
+            </a>
+
+            <!-- Delete копче: останува исто -->
+            <a th:href="@{'/dishes/delete/' + ${dish.id}}">
+                <button type="button">Delete</button>
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

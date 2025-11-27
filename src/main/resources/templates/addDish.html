@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Dish</title>
+</head>
+<body>
+
+<h1>Add New Dish</h1>
+
+<form action="/dishes/add" method="post">
+
+    Dish ID:<br>
+    <input type="text" name="dishId"><br><br>
+
+    Name:<br>
+    <input type="text" name="name"><br><br>
+
+    Cuisine:<br>
+    <input type="text" name="cuisine"><br><br>
+
+    Preparation Time (minutes):<br>
+    <input type="number" name="preparationTime"><br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

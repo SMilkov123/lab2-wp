@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Dish</title>
+</head>
+<body>
+
+<h1>Edit Dish</h1>
+
+<form th:action="@{'/dishes/edit/' + ${dish.id}}" method="post">
+
+  Dish ID:<br>
+  <input type="text" name="dishId" th:value="${dish.dishId}"><br><br>
+
+  Name:<br>
+  <input type="text" name="name" th:value="${dish.name}"><br><br>
+
+  Cuisine:<br>
+  <input type="text" name="cuisine" th:value="${dish.cuisine}"><br><br>
+
+  Preparation Time:<br>
+  <input type="number" name="preparationTime" th:value="${dish.preparationTime}"><br><br>
+
+  <button type="submit">Save changes</button>
+</form>
+
+</body>
+</html>
