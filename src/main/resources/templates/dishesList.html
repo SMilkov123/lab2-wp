@@ -9,24 +9,29 @@
             margin: auto;
             font-family: Arial, sans-serif;
         }
+
         table {
             width: 100%;
             margin-top: 20px;
             border-collapse: collapse;
         }
+
         table, td, th {
             border: 1px solid black;
             padding: 10px;
         }
+
         th {
             background-color: #4CAF50;
             color: white;
         }
+
         section {
             float: left;
             margin: 0 1.5%;
             width: 63%;
         }
+
         aside {
             float: right;
             margin: 0 1.5%;
@@ -40,11 +45,18 @@
 </header>
 <section>
     <h2>Select dish:</h2>
-    <form action="/chefDetails" method="POST">
+    <a th:href="@{dishes/dish-form}">Add new Dish</a>
+    <form action="/listChefs/chefDetails" method="POST">
         <!-- Dynamically display radio buttons for each dish -->
-        <input type="radio" name="dishId" value="1"> Pasta Carbonara <br/>
-        <input type="radio" name="dishId" value="2"> Beef Wellington <br/>
-        <input type="radio" name="dishId" value="3"> Chicken Tikka Masala <br/>
+
+        <th:block th:each="dish : ${dishes}">
+            <a th:href="@{dishes/dish-form/{id}(id = ${dish.id})}">Edit</a>
+            <a th:href="@{dishes/delete/{id}(id = ${dish.id})}">Delete</a>
+            <input type="radio" name="dishId" th:value="${dish.dishId}">
+            <span th:text="${dish.name}"></span> (<span th:text="${dish.cuisine}"></span>)<br/>
+        </th:block>
+        <input type="hidden" name="chefId" th:value="${chefId}">
+        <input type="hidden" name="chefName" th:value="${chefName}">
         <br/>
         <input type="submit" value="Add dish">
     </form>
@@ -53,11 +65,14 @@
     <table>
         <tr>
             <td><b>Chef ID</b></td>
-            <td><!-- Display selected chefId --></td>
+            <td><!-- Display selected chefId --> <span th:text="${chefId}"></span>
+            </td>
         </tr>
         <tr>
             <td><b>Chef Name</b></td>
-            <td><!-- Display chef name --></td>
+            <td><!-- Display chef name --> <span th:text="${chefName}"></span></td>
+
+
         </tr>
     </table>
 </aside>

@@ -1,5 +1,7 @@
 package mk.ukim.finki.wp.lab1.web.controller;
 
+import jakarta.servlet.http.HttpSession;
+import mk.ukim.finki.wp.lab1.service.ChefService;
 import mk.ukim.finki.wp.lab1.service.DishService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -10,24 +12,30 @@ import org.springframework.web.bind.annotation.*;
 public class DishController {
 
     private final DishService dishService;
+    private final ChefService chefService;
 
-    public DishController(DishService dishService) {
+    public DishController(DishService dishService, ChefService chefService) {
         this.dishService = dishService;
+        this.chefService = chefService;
     }
 
-    // 4.1 – листање
+    @PostMapping
+    public String postHandleDishes(HttpSession session, @RequestParam Long chefId) {
+        session.setAttribute("chefId", chefId);
+        return "redirect:/dishes";
+    }
+
     @GetMapping
-    public String getDishesPage(@RequestParam(required = false) String error,
-                                Model model) {
+    public String getDishesPage(HttpSession session, @RequestParam(required = false) String error, Model model) {
+        Long chefId = (Long) session.getAttribute("chefId");
+        String chefName= chefService.findById(chefId).getFirstName()+" "+ chefService.findById(chefId).getLastName();
 
-        if (error != null && !error.isEmpty()) {
-            model.addAttribute("hasError", true);
-            model.addAttribute("error", error);
-        }
-
+        model.addAttribute("chefId",chefId);
+        model.addAttribute("chefName",chefName);
         model.addAttribute("dishes", dishService.listDishes());
-        return "listDishes";
+        return "dishesList";
     }
+
 
 
     // /dishes/dish-form  -> празна форма (ADD)

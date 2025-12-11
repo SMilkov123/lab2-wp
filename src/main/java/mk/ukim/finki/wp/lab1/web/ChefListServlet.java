@@ -14,7 +14,7 @@ import org.thymeleaf.web.servlet.JakartaServletWebApplication;
 
 import java.io.IOException;
 
-@WebServlet(name = "ChefListServlet", urlPatterns = "/listChefs")
+@WebServlet(name = "ChefListServlet", urlPatterns = "/servlet/listChefs")
 public class ChefListServlet extends HttpServlet {
 
     private final SpringTemplateEngine springTemplateEngine;

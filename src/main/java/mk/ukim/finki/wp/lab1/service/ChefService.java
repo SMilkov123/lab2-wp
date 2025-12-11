@@ -10,4 +10,7 @@ public interface ChefService {
     Chef findById(Long id);
     Chef addDishToChef(Long chefId, String dishId);
 
+    void save(Chef chef);
+
+    void deleteById(Long id);
 }

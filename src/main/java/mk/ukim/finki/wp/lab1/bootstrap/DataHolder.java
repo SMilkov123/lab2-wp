@@ -17,6 +17,7 @@ public class DataHolder {//DataBase
     @PostConstruct // init na values(lists)
     public void init(){
 
+/*
         chefs.add(new Chef(1L, "Marco", "Vitale", "Master of traditional Italian cuisine and wood-fired pizza.", new ArrayList<>()));
         chefs.add(new Chef(2L, "Elena", "Hristova", "Specialist in pastry, desserts & chocolate art.", new ArrayList<>()));
         chefs.add(new Chef(3L, "David", "Jovanov", "BBQ grill master and smoked meat enthusiast.", new ArrayList<>()));
@@ -28,6 +29,7 @@ public class DataHolder {//DataBase
         dishes.add(new Dish("d3", "Beef Steak Grill", "American", 25));
         dishes.add(new Dish("d4", "Avocado Buddha Bowl", "Vegan", 15));
         dishes.add(new Dish("d5", "Sesame Chicken Stir Fry", "Asian", 18));
+*/
 
     }
 

@@ -1,12 +1,13 @@
-package mk.ukim.finki.wp.lab1.repository.impl;
+package mk.ukim.finki.wp.lab1.repository.mock.impl;
 
 import mk.ukim.finki.wp.lab1.bootstrap.DataHolder;
 import mk.ukim.finki.wp.lab1.model.Chef;
-import mk.ukim.finki.wp.lab1.repository.ChefRepository;
+import mk.ukim.finki.wp.lab1.repository.jpa.ChefRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+/*
 
 @Repository
 public class InMemoryChefRepository implements ChefRepository {
@@ -29,4 +30,4 @@ public class InMemoryChefRepository implements ChefRepository {
         DataHolder.chefs.add(chef);
         return chef;
     }
-}
+}*/

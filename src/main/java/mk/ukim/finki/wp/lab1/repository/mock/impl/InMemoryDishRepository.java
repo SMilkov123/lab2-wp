@@ -1,12 +1,13 @@
-package mk.ukim.finki.wp.lab1.repository.impl;
+package mk.ukim.finki.wp.lab1.repository.mock.impl;
 
 import mk.ukim.finki.wp.lab1.bootstrap.DataHolder;
 import mk.ukim.finki.wp.lab1.model.Dish;
-import mk.ukim.finki.wp.lab1.repository.DishRepository;
+import mk.ukim.finki.wp.lab1.repository.jpa.DishRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+/*
 
 @Repository
 public class InMemoryDishRepository implements DishRepository {
@@ -44,3 +45,4 @@ public class InMemoryDishRepository implements DishRepository {
         DataHolder.dishes.removeIf(d -> d.getId().equals(id));
     }
 }
+*/

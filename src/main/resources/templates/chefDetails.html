@@ -27,14 +27,14 @@
 <body>
 <!-- Dynamically display data -->
 <header>
-    <h1>Chef: Gordon Ramsay</h1>
+    <h1 th:text="'Chef: '+${chef.getFirstName()}+' '+${chef.getLastName()}"></h1>
 </header>
 <section>
-    <h2>Bio: World-renowned chef with 16 Michelin stars</h2>
+    <h2 th:text ="'Bio: '+${chef.getBio()}"> </h2>
     <h2>Dishes prepared by this chef:</h2>
     <ul>
-        <li>Beef Wellington (British, 45 min)</li>
-        <li>Sticky Toffee Pudding (British, 30 min)</li>
+        <li th:each="dish : ${dishes}"
+            th:text="${dish.name} + ' - ' + ${dish.cuisine} + ' (' + ${dish.preparationTime} + ' min)'"></li>
     </ul>
 </section>
 </body>
